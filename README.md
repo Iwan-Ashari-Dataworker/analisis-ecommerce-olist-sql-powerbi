@@ -21,36 +21,41 @@ Proses Pembersihan & Pemodelan Data (Data Cleaning & Modeling)
 Pertanyaan Bisnis & Temuan Utama (Key Insights)
 
 
-1. Tren Omzet Bulanan & Pertumbuhan Month-over-Month (MoM)
+### 1. Tren Omzet Bulanan & Pertumbuhan Month-over-Month (MoM)
 
 • Teknik SQL: Common Table Expression (WITH) dan Window Function LAG().
 • Temuan: Pendapatan perusahaan menunjukkan tren pertumbuhan yang konsisten sepanjang tahun 2017 hingga pertengahan 2018, dengan lonjakan puncak tertinggi terjadi pada November 2017 (~0,99 Juta) yang didorong oleh momentum promo akhir tahun (Black Friday).
 
-2. Analisis Pareto (80/20) Kategori Produk
+### 2. Analisis Pareto (80/20) Kategori Produk
 
 • Teknik SQL: Cumulative Sum / Running Total menggunakan SUM() OVER(ORDER BY ... DESC).
 • Temuan: Sebagian kecil kategori produk mendominasi 80% total omzet platform, dipimpin oleh Health Beauty, Watches Gifts, Bed Bath Table, dan Sports Leisure.
 
-3. Evaluasi Kinerja Logistik & Ketepatan Pengiriman
+### 3. Evaluasi Kinerja Logistik & Ketepatan Pengiriman
 
 | Status Pengiriman | Jumlah Pesanan | Persentase |
 | :--- | :---: | :---: |
-| Tepat Waktu / Lebih Cepat | 88.644 | 91,88% |
-| Terlambat Ringan (1–7 Hari) | 4.826 | 5,00% |
-| Terlambat Parah (> 7 Hari) | 3.008 | 3,12% |
+Tepat Waktu / Lebih Cepat |	89936	| 93.23
+Terlambat Ringan (1-7 Hari)	| 3672 | 3.81
+Terlambat Parah (> 7 Hari)	| 2862	| 2.97
 
 • Teknik SQL: Logika kondisional CASE WHEN dan kalkulasi proporsi persentase.
 • Temuan: Mayoritas besar pesanan berhasil dikirim tepat waktu atau lebih cepat dari tanggal estimasi, sementara hanya sebagian kecil yang mengalami keterlambatan di atas 7 hari.
 
-4. Sebaran Geografis Pelanggan (Multi-Table JOIN)
+### 4. Sebaran Geografis Pelanggan (Multi-Table JOIN)
 
 | Provinsi (State) | Kota | Total Transaksi | Total Pembayaran (BRL) |
 | :--- | :--- | :---: | :---: |
-| SP | Sao Paulo | 15.045 | 2.170.227 |
-| RJ | Rio De Janeiro | 6.601 | 1.132.493 |
-| MG | Belo Horizonte | 2.697 | 410.172 |
-| DF | Brasilia | 2.072 | 348.554 |
-| PR | Curitiba | 1.489 | 241.362 |
+SP	| Sao Paulo	| 15045	| 2107960
+RJ	| Rio De Janeiro	| 6601	| 1111732
+MG	| Belo Horizonte	| 2697	| 405951
+DF	| Brasilia	| 2071	| 345199
+PR	| Curitiba	| 1489	| 238460
+RS	| Porto Alegre	| 1342	| 214806
+SP	| Campinas	| 1406	| 209003
+BA	| Salvador	| 1188	| 207713
+SP	| Guarulhos	| 1144	| 157736
+RJ	| Niteroi	| 825	| 135448
 
 • Teknik SQL: INNER JOIN antara tabel fakta clean_sales dengan dimensi raw_customers.
 • Temuan: Transaksi dan nilai pembayaran tertinggi terkonsentrasi di wilayah tenggara Brasil (khususnya negara bagian SP / São Paulo dan RJ / Rio de Janeiro).
