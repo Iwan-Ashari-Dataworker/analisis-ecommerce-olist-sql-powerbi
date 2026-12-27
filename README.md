@@ -33,10 +33,24 @@ Pertanyaan Bisnis & Temuan Utama (Key Insights)
 
 3. Evaluasi Kinerja Logistik & Ketepatan Pengiriman
 
+| Status Pengiriman | Jumlah Pesanan | Persentase |
+| :--- | :---: | :---: |
+| Tepat Waktu / Lebih Cepat | 88.644 | 91,88% |
+| Terlambat Ringan (1–7 Hari) | 4.826 | 5,00% |
+| Terlambat Parah (> 7 Hari) | 3.008 | 3,12% |
+
 • Teknik SQL: Logika kondisional CASE WHEN dan kalkulasi proporsi persentase.
 • Temuan: Mayoritas besar pesanan berhasil dikirim tepat waktu atau lebih cepat dari tanggal estimasi, sementara hanya sebagian kecil yang mengalami keterlambatan di atas 7 hari.
 
 4. Sebaran Geografis Pelanggan (Multi-Table JOIN)
+
+| Provinsi (State) | Kota | Total Transaksi | Total Pembayaran (BRL) |
+| :--- | :--- | :---: | :---: |
+| SP | Sao Paulo | 15.045 | 2.170.227 |
+| RJ | Rio De Janeiro | 6.601 | 1.132.493 |
+| MG | Belo Horizonte | 2.697 | 410.172 |
+| DF | Brasilia | 2.072 | 348.554 |
+| PR | Curitiba | 1.489 | 241.362 |
 
 • Teknik SQL: INNER JOIN antara tabel fakta clean_sales dengan dimensi raw_customers.
 • Temuan: Transaksi dan nilai pembayaran tertinggi terkonsentrasi di wilayah tenggara Brasil (khususnya negara bagian SP / São Paulo dan RJ / Rio de Janeiro).
